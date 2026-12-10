@@ -1,108 +1,62 @@
-# Flask API
+# Flask Service
 
-This is a Flask API that I will keep improving with new features and functionalities.
-This boilerplate can be used as a template for bigger projects.
+A modular Python backend service example using Flask, SQLAlchemy, Pydantic and database migrations.
 
- ## 🔴 I'll start to improve this project again after a couple of years
+## Technology
 
-### Introduction
+- Python · Flask · Flask-RESTful
+- SQLAlchemy and PostgreSQL (psycopg2)
+- Pydantic for validation and serialization
+- Alembic and Flask-Migrate
+- Flask-Admin and Flask-Mail
 
-The “micro” in microframework means Flask aims to keep the core simple but extensible. Flask won’t make many decisions for you, such as what database to use.
+## Repository structure
 
-By convention, templates and static files are stored in subdirectories within the application’s Python source tree, with the names templates and static respectively.
+| Path | Purpose |
+| --- | --- |
+| `app/controllers/` | Controller modules |
+| `app/main/` | Application modules |
+| `app/models/` | Data models |
+| `app/serializers/` | Serialization modules |
+| `app/services/` | Service layer |
+| `app/migrations/` | Database migrations |
+| `app/utils/` | Shared utilities |
+| [`requirements.txt`](requirements.txt) | Pinned dependencies |
+| [`manage.py`](manage.py) | Historical management entry point |
+| `test/` | Test directory |
 
-### Dependencies
+## Local development
 
-* [Python](https://www.python.org/) - Programming Language
-* [Flask](https://flask.palletsprojects.com/) - The framework used
-* [SQLAlchemy](https://docs.sqlalchemy.org/) - ORM
-* [Pydantic](https://pydantic-docs.helpmanual.io/) - Data validation
-* [Alembic](https://alembic.sqlalchemy.org/) - Database Migrations
-* [Pip](https://pypi.org/project/pip/) - Dependency Management
-* [RESTful](https://restfulapi.net/) - REST docs
-* [Representational State Transfer](https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) - Article by Roy Fielding
+Create an isolated environment before installing dependencies:
 
-### Virtual environments
-
-```
-$ sudo apt-get install python-virtualenv
-$ python3 -m venv venv
-$ . venv/bin/activate
-$ pip install Flask
-```
-
-Install all project dependencies using:
-
-```
-$ pip install -r requirements.txt
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-### Running
- 
-```
-$ export FLASK_APP=app.py
-$ export FLASK_ENV=development
-$ python -m flask run
-```
+Review the application configuration and set up a local database before running the service.
 
-This launches a very simple builtin server, which is good enough for testing but probably not what you want to use in production.
+This repository uses historical dependencies and a legacy Flask-Script management entry point. The original startup and migration workflow may require changes for compatibility with the currently pinned Flask and Flask-Migrate versions.
 
-If you enable debug support the server will reload itself on code changes, and it will also provide you with a helpful debugger if things go wrong.
+The original management commands were:
 
-If you have the debugger disabled or trust the users on your network, you can make the server publicly available simply by adding --host=0.0.0.0 to the command line:
-
-```
-flask run --host=0.0.0.0
-```
-
-### Running using Manager
-
-This app can be started using Flask Manager. It provides some useful commands and configurations, also, it can be customized with more functionalities.
-
-```
+```bash
 python manage.py runserver
-```
-
-### Alembic Migrations
-
-Use the following commands to create a new migration file and update the database with the last migrations version:
-
-```
-flask db revision --autogenerate -m "description here"
-flask db upgrade head
-```
-
-This project also uses the customized manager command to perform migrations.
-```
-python manage.py db revision --autogenerate -m "description here"
 python manage.py db upgrade head
 ```
 
-To upgrade the database with the newest migrations version, use:
+These commands are retained for reference; they have not been verified with the current dependency set. Do not deploy this example without a dependency and security review.
 
-```
-python manage.py db upgrade head
-```
+## Learning resources
 
-For more information, access [Auto generating migrations](https://alembic.sqlalchemy.org/en/latest/autogenerate.html).
-
-
-## Contributing
-
-This API was developed based on:
-
-[Flask documentation](https://flask.palletsprojects.com/)
-
-[REST APIs with Flask and Python](https://www.udemy.com/rest-api-flask-and-python/) 
-
-[The Ultimate Flask Course](https://www.udemy.com/the-ultimate-flask-course) 
-
+- [Flask documentation](https://flask.palletsprojects.com/)
+- [SQLAlchemy documentation](https://docs.sqlalchemy.org/)
+- [Alembic documentation](https://alembic.sqlalchemy.org/)
+- [REST APIs with Flask and Python](https://www.udemy.com/rest-api-flask-and-python/)
+- [The Ultimate Flask Course](https://www.udemy.com/the-ultimate-flask-course)
+- [Course certificate](https://www.udemy.com/certificate/UC-CYMYZILZ/)
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
-
-## Certificate
-
-
-[Certificate](https://www.udemy.com/certificate/UC-CYMYZILZ/)
+[MIT](LICENSE)
